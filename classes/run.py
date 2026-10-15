@@ -27,6 +27,8 @@ class Run:
         self.solo_player_id = None
         self.co_op_player_ids = None
 
+        self.values = data.get('values', {})
+
         if len(player_ids) == 1:
             self.solo_player_id = player_ids[0]
         elif len(player_ids) > 1:
