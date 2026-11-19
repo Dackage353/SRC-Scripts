@@ -5,7 +5,7 @@ import time
 
 script_start = time.perf_counter()
 
-FORCE_FETCH = False
+FORCE_FETCH = True
 
 runs = []
 valid_runs = []
