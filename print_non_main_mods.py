@@ -13,7 +13,6 @@ MAIN_MODS = {
      'kj957778', #DJ_Tala
      'pj0n70m8', #FrostyZako
      'v8lyv4jm', #MarvJungs
-     'v8lk144x', #Phanton
      'qjopronx' #Tomatobird8
 }
 
