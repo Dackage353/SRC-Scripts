@@ -84,8 +84,8 @@ def print_verify_stats():
     lines = []
     lines.append(f'verified runs {len(valid_runs)}')
     lines.append(f'non self-verify runs {count_without_self_verify}')
-    lines.append(f'average time to verify (all runs): {average_all}')
-    lines.append(f'average time to verify (excluding self-verify): {average_without_self_verify}')
+    lines.append(f'average time to verify (all runs): {tool.get_formatted_time_delta_hours_minutes(average_all)}')
+    lines.append(f'average time to verify (excluding self-verify): {tool.get_formatted_time_delta_hours_minutes(average_without_self_verify)}')
     lines.append(f'longest verify time: {longest_verify_time}')
 
     print('\n'.join(lines))

@@ -64,6 +64,15 @@ def get_formatted_time(seconds):
     return f"{hours:02}:{minutes:02}:{seconds:02}.{ms:03}"
 
 
+def get_formatted_time_delta_hours_minutes(td):
+    total_ms = int(td.total_seconds() * 1000)
+
+    hours, remainder      = divmod(total_ms, 3_600_000)
+    minutes               = round(remainder / 60_000)
+
+    return f"{hours} hours {minutes} minutes"
+
+
 def get_data_frame_for_run_list(runs):
     reference.check_for_missing_info_from_runs(runs)
     df = pd.DataFrame([r.__dict__ for r in runs])
