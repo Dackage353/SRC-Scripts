@@ -3,6 +3,10 @@ from common import fetch_handler, file_helper, reference, src_helper, tool
 
 class Run:
     def __init__(self, data):
+        self.data = data
+
+        self.url = self.data.get('weblink')
+
         #ids
         self.run_id = data.get('id')
         self.game_id = data.get('game')
@@ -18,7 +22,7 @@ class Run:
         #status
         status = data.get('status', {})
         self.verify_status = status.get('status')
-        self.time_verified = status.get('verify-date')
+        self.time_verified = tool.parse_date_and_seconds(status.get('verify-date'))
         self.verifier_id = status.get('examiner')
 
         #players
