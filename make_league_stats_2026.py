@@ -1,11 +1,11 @@
 from common import fetch_handler, file_helper, reference, src_helper, tool
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import time
 
 
 script_start = time.perf_counter()
 
-FORCE_FETCH = True
+FORCE_FETCH = False
 
 runs = []
 valid_runs = []
@@ -58,6 +58,38 @@ def process_versioned_category_run_list(category_id, version_list_id, version_id
         else:
             invalid_runs.append(run)
 
+
+def print_verify_stats():
+    sum = timedelta()
+    sum_without_self_verify = timedelta()
+    count_without_self_verify = 0
+    longest_verify_time = timedelta() 
+
+    for run in valid_runs:
+        time_to_verify = run.time_verified - run.time_submitted
+
+        sum += time_to_verify
+
+        if run.solo_player_id != run.verifier_id:
+            sum_without_self_verify += time_to_verify
+            count_without_self_verify += 1
+
+        if time_to_verify > longest_verify_time:
+            longest_verify_time = time_to_verify
+            
+
+    average_all = sum / len(valid_runs)
+    average_without_self_verify = sum_without_self_verify / count_without_self_verify
+
+    lines = []
+    lines.append(f'verified runs {len(valid_runs)}')
+    lines.append(f'non self-verify runs {count_without_self_verify}')
+    lines.append(f'average time to verify (all runs): {average_all}')
+    lines.append(f'average time to verify (excluding self-verify): {average_without_self_verify}')
+    lines.append(f'longest verify time: {longest_verify_time}')
+
+    print('\n'.join(lines))
+
     
 def make_files_for_runs(runs, file_name):
     df = tool.get_data_frame_for_run_list(runs)
@@ -82,6 +114,8 @@ if __name__ == '__main__':
     make_files_for_runs(valid_runs, 'valid_runs')
     make_files_for_runs(invalid_runs, 'invalid_runs')
     make_files_for_runs(runs, 'runs')
+
+    print_verify_stats()
     
     script_end = time.perf_counter()
     print(f"\nElapsed time: {script_end - script_start:.2f} seconds")
